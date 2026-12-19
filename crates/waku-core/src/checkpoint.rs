@@ -244,7 +244,7 @@ fn prepare_turn_diff_base(
 }
 
 fn turn_start_metadata(cwd: &Path, start_ref: &str) -> anyhow::Result<TurnStartMetadata> {
-    let message = git_output(cwd, ["show", "-s", "--format=%B", start_ref])?;
+    let message = git_output(cwd, ["log", "-1", "--no-walk", "--format=%B", start_ref])?;
     let encoded = message
         .lines()
         .find_map(|line| line.strip_prefix(TURN_START_METADATA_PREFIX))
